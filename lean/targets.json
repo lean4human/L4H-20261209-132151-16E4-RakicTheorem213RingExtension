@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-132151-16E4-RakicTheorem213RingExtension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $x,y\\in R$, write $G(x,y)$ when $xyx=x$, $yxy=y$, and $xy=yx$. This says that $y$ is a group inverse of $x$. Write $a\\le^- b$ when there exists $w\\in R$ with $awa=a$, $wa=wb$, and $aw=bw$.\n\nFor every unital associative ring $R$ and every $a,b,\\alpha,\\beta\\in R$ with $G(a,\\alpha)$ and $G(b,\\beta)$, does the following equivalence hold?\n$$\n\\bigl(a\\le^- b\\ \\text{and}\\ G(b-a,\\beta-\\alpha)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(a^3=aba=ab^2=b^2a\\ \\text{and}\\ (b-a)^3=b^3-a^3\\bigr)?\n$$",
+          "title": "Rakić’s Theorem 2.13 over unital associative rings",
+          "value": "The question asks whether the ordered cubic identities still characterize group-inverse additivity under the minus order in arbitrary unital associative rings, where the finite-dimensional Cayley–Hamilton argument is unavailable."
+        },
+        "zh": {
+          "statement": "对 $x,y\\in R$，若 $xyx=x$、$yxy=y$ 且 $xy=yx$，记为 $G(x,y)$，即 $y$ 是 $x$ 的群逆元。若存在 $w\\in R$ 使得 $awa=a$、$wa=wb$ 且 $aw=bw$，记为 $a\\le^- b$。\n\n对任意含幺结合环 $R$ 及满足 $G(a,\\alpha)$ 和 $G(b,\\beta)$ 的任意 $a,b,\\alpha,\\beta\\in R$，下列等价式是否成立？\n$$\n\\bigl(a\\le^- b\\ \\land\\ G(b-a,\\beta-\\alpha)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(a^3=aba=ab^2=b^2a\\ \\land\\ (b-a)^3=b^3-a^3\\bigr)\\,?\n$$",
+          "title": "Rakić 定理 2.13 在含幺结合环上的推广",
+          "value": "该问题考察在任意含幺结合环中，保持乘法因子次序的三次恒等式能否刻画减序下的群逆可加性。原矩阵证明用到了 Cayley–Hamilton 定理。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dragan S. Rakić"
+        ],
+        "locator": "arXiv:2611.34245v1, §4, pp. 33–34, paragraph beginning “It is natural to ask which of these results can be extended beyond matrices.” The ring setting and the Cayley–Hamilton dependence of Theorem 2.13 are named on p. 33. The equivalence is stated in Theorem 2.13, p. 11, and its inverse and order conventions are in §1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Rakić proves Theorem 2.13 for complex square matrices and asks about the ring extension in §4. The TrureTuring dossier and Blueprint at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 register a proof of the ring extension for arbitrary unital associative rings.",
+        "revision": "615ffa185d27b64113a6930b13ed8b2c93070762",
+        "sha256": "6ba2e50062a6b4b8b305aec7a7a1db8af0fec5c4f7fc3a6ac24f54616ab7a58c"
+      },
+      "state": "preparing",
+      "target_digest": "d48f5d2df4b7202a93d162ddf2c7e3fa52f136c88bfc3871de134bedb9482688"
+    }
+  }
 }

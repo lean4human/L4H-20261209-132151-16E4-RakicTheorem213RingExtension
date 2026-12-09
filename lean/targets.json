@@ -24,6 +24,30 @@
           "value": "该问题考察在任意含幺结合环中，保持乘法因子次序的三次恒等式能否刻画减序下的群逆可加性。原矩阵证明用到了 Cayley–Hamilton 定理。"
         }
       },
+      "review": {
+        "boundary_cases": "The binder permits noncommutative rings, any characteristic, and the zero ring. The witness equations apply also when a = 0, a = b, or b − a = 0.",
+        "correspondence": {
+          "conclusion": "Both implications connect the minus order with the specified group inverse of the difference to the four ordered cubic identities.",
+          "correspondence": "The symbols A, B, A#, and B# become a, b, aInv, and bInv. The two differences, the two-sided minus witness, and each factor in the four powers and products retain their order.",
+          "definitions": "The group-inverse predicate uses equations (1), (2), and (5) of §1. The minus order uses the existential inner-inverse witness in the same section.",
+          "hypotheses": "The target chooses a unital associative ring and two group-invertible elements with their specified group inverses, preserving the two input hypotheses of the matrix theorem.",
+          "reviewer": "site-review-WmqzTTqdyIhskFnSxtoL5_jJWKPs-4HFVQaBVdslYV0",
+          "scope": "This proposition formalizes the ring case of the §4 question for Theorem 2.13. The bounded-operator question and the extensions of Theorem 3.19 have their own source coordinates.",
+          "source_statement": "Section 4, pp. 33–34, asks which results extend to operators and rings and singles out Theorem 2.13. The biconditional itself is stated on p. 11."
+        },
+        "dependencies": "The source anchors are §1 on p. 3, Theorem 2.13 on p. 11, and §4 on pp. 33–34. The target imports Mathlib.Algebra.Ring.Defs and expresses the two relations directly by ring equations.",
+        "domains": "The original theorem quantifies over group-invertible complex square matrices of the same size. The frozen extension quantifies over any unital associative ring and four elements in that one ring.",
+        "evidence": {
+          "audit_sha256": "bb2b12ec59d6cffc9e2e222b3f8a9d1e21048ef850818ef8d9d21d61d8259820",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e492d5701a598a2fbdd3838ac8188fcdbad9489eebf3933416d77ad38c0a3f7"
+        },
+        "nonvacuity": "Over the integers, a = 0 and b = 1 with witnesses 0 and 1 satisfy the two input predicates and give a nonzero difference with a specified group inverse.",
+        "preparer": "site-publication-615ffa185d27b64113a6930b13ed8b2c93070762",
+        "reviewer": "site-review-WmqzTTqdyIhskFnSxtoL5_jJWKPs-4HFVQaBVdslYV0",
+        "source_sha256": "6ba2e50062a6b4b8b305aec7a7a1db8af0fec5c4f7fc3a6ac24f54616ab7a58c",
+        "target_digest": "d48f5d2df4b7202a93d162ddf2c7e3fa52f136c88bfc3871de134bedb9482688"
+      },
       "source": {
         "authors": [
           "Dragan S. Rakić"
@@ -34,7 +58,7 @@
         "revision": "615ffa185d27b64113a6930b13ed8b2c93070762",
         "sha256": "6ba2e50062a6b4b8b305aec7a7a1db8af0fec5c4f7fc3a6ac24f54616ab7a58c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d48f5d2df4b7202a93d162ddf2c7e3fa52f136c88bfc3871de134bedb9482688"
     }
   }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If the input is zero, the reflexive equation forces the corresponding inverse witness to be zero, so the predicate covers zero elements.",
+      "clause": "group-inverse-definition",
+      "conclusion": "At each use of the predicate, the three equations certify the displayed inverse witness, including the witness for b − a on the left side.",
+      "definitions": "The three conjuncts are the inner-inverse equation xyx = x, the reflexive equation yxy = y, and the commutation equation xy = yx.",
+      "dependencies": "Section 1, p. 3, explicitly names equations (1), (2), and (5). Their products make sense in every associative ring.",
+      "hypotheses": "The predicate lives on pairs of elements of the same ring. The target uses it for a and b as two separate premises.",
+      "nonvacuity": "The pair (1, 1) in the integers satisfies the three equations, as does the pair (0, 0).",
+      "quantifiers": "For each ring and each chosen pair of elements, the predicate tests whether the second element is a group inverse of the first.",
+      "scope_and_credit": "Rakić recalls the group inverse for complex square matrices. The ring target uses the same three equations on ring elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness w = 0 gives 0 ≤⁻ b for every b, and any inner inverse of a witnesses a ≤⁻ a.",
+      "clause": "minus-order-definition",
+      "conclusion": "The equations a w a = a, w a = w b, and a w = b w preserve the orientation a ≤⁻ b in the left conjunct.",
+      "definitions": "The inner-inverse condition a w a = a identifies w as a generalized inverse of a. The two remaining equations transport multiplication by a to multiplication by b on each side.",
+      "dependencies": "Section 1, p. 3, supplies the inner-inverse witness definition used here. The matrix rank and range characterizations appear later in Theorem 1.1.",
+      "hypotheses": "The predicate has only the ambient ring instance. Its witness is independent of the group-inverse witnesses given for a and b.",
+      "nonvacuity": "In the integers the witness w = 1 gives 1 ≤⁻ 1. For a = 1 and b = −1 the inner-inverse equation forces w = 1 and then w a = w b fails.",
+      "quantifiers": "One existentially quantified witness belongs to the same ring as a and b and satisfies all three equations simultaneously.",
+      "scope_and_credit": "The witness definition is the minus order recalled by Rakić. The target uses that relation in its ring formulation of Theorem 2.13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ring binder admits noncommutative rings, all characteristics, and the zero ring. It also permits zero and coincident inputs.",
+      "clause": "ring-and-input-hypotheses",
+      "conclusion": "Each quadruple satisfying the two premises must satisfy the full biconditional, with both forward and reverse directions.",
+      "definitions": "Lean [Ring R] is the unital associative ring structure. The variables aInv and bInv represent the group inverses α and β.",
+      "dependencies": "The hypotheses A, B ∈ M_n^# come from Theorem 2.13 on p. 11. Section 4, pp. 33–34, identifies rings as a setting for the extension.",
+      "hypotheses": "Group invertibility of a and b is expressed by the three equations on each specified witness. Group invertibility of b − a is part of the equivalence.",
+      "nonvacuity": "For any ring, a = b = 1 and aInv = bInv = 1 meet both input premises. The integers give such inputs in a nonzero ring.",
+      "quantifiers": "The outer universal binder ranges over R with its Ring instance and over a, b, aInv, and bInv in R. Both witness premises precede the equivalence.",
+      "scope_and_credit": "The same-domain pairs of complex square matrices belong to Rakić’s matrix theorem. The frozen target specifies the unital associative ring case of his extension question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a and b coincide with the same inverse then both differences are zero. The three equations for the difference remain meaningful at zero.",
+      "clause": "minus-order-and-group-inverse-of-difference",
+      "conclusion": "The converse from the cubic identities must give the minus witness and certify all three group-inverse equations for β − α as the inverse of b − a.",
+      "definitions": "The left side conjoins rakic213MinusLE a b with the three group-inverse equations for b − a and bInv − aInv.",
+      "dependencies": "Section 1, p. 3, provides both witness definitions. The displayed left side in Theorem 2.13, p. 11, uses B − A and B# − A# in that order.",
+      "hypotheses": "Only the group inverses of a and b are assumed before the equivalence. The left side supplies the group-inverse assertion for their difference.",
+      "nonvacuity": "In the integers take a = 0 with inverse 0 and b = 1 with inverse 1. The witness w = 0 works and the inverse of the difference is 1.",
+      "quantifiers": "For every admissible quadruple, the minus witness is existential and the inverse of the difference is the specific element bInv − aInv.",
+      "scope_and_credit": "The left side preserves Rakić’s additive group-inverse identity under the minus order. The frozen target asks whether it has the same characterization in rings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cubes use ordered ring multiplication and subtraction. In characteristic two and in the zero ring the identities still have their ordinary ring meaning.",
+      "clause": "cubic-identities-and-equivalence",
+      "conclusion": "The Lean biconditional asserts that the minus relation with the indicated inverse of the difference is equivalent to the specified four cubic equalities.",
+      "definitions": "The equality chain is written as three equalities with common left side a³. Products retain their order, and the fourth equality compares the cube of b − a with b³ − a³.",
+      "dependencies": "Theorem 2.13, p. 11, gives the equality chain and the difference cube in this order. The setup uses only the ring operations and the two witness predicates.",
+      "hypotheses": "In the forward implication the two left-side assertions give the hypotheses beyond the inverse premises. In the reverse implication all four cubic equalities give those hypotheses.",
+      "nonvacuity": "For a = b = 1 in the integers all four identities hold. For a = 1 and b = −1, both input inverses exist and the equality a³ = a b a fails.",
+      "quantifiers": "All four equalities are required simultaneously for each a and b satisfying the two group-inverse premises, and both implications apply to that same pair.",
+      "scope_and_credit": "Rakić proves both implications for matrices. Section 4 motivates testing the biconditional in rings, and TrureTuring’s pinned result supplies both directions there.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e492d5701a598a2fbdd3838ac8188fcdbad9489eebf3933416d77ad38c0a3f7",
+  "repository": "lean4human/L4H-20261209-132151-16E4-RakicTheorem213RingExtension",
+  "reviewer_operation": "site-review-WmqzTTqdyIhskFnSxtoL5_jJWKPs-4HFVQaBVdslYV0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript recovers exactly the ring branch of Rakić’s §4 extension question for Theorem 2.13. Its two witness definitions agree with §1 on p. 3. The target quantifies over the ring and both inputs and their inverse witnesses, assumes both input inverses, and preserves the two left-hand conjuncts, the three equalities in the chain, the difference-cube identity, and both directions from p. 11. The independent questions in §4 have distinct scope.",
+  "source_digest": "6ba2e50062a6b4b8b305aec7a7a1db8af0fec5c4f7fc3a6ac24f54616ab7a58c",
+  "target_id": "proposition"
+}

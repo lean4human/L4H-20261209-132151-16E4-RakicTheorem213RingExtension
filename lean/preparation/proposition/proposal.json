@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $x,y\\in R$, write $G(x,y)$ when $xyx=x$, $yxy=y$, and $xy=yx$. This says that $y$ is a group inverse of $x$.",
+      "id": "group-inverse-definition",
+      "lean_fragment": "a * x * a = a ∧ x * a * x = x ∧ a * x = x * a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a\\le^- b$ when there exists $w\\in R$ with $awa=a$, $wa=wb$, and $aw=bw$.",
+      "id": "minus-order-definition",
+      "lean_fragment": "∃ x : R, a * x * a = a ∧ x * a = x * b ∧ a * x = b * x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every unital associative ring $R$ and every $a,b,\\alpha,\\beta\\in R$ with $G(a,\\alpha)$ and $G(b,\\beta)$, does the following equivalence hold?",
+      "id": "ring-and-input-hypotheses",
+      "lean_fragment": "∀ (R : Type u) [Ring R] (a b aInv bInv : R),\n    rakic213GroupInverse a aInv → rakic213GroupInverse b bInv →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(a\\le^- b\\ \\text{and}\\ G(b-a,\\beta-\\alpha)\\bigr)",
+      "id": "minus-order-and-group-inverse-of-difference",
+      "lean_fragment": "rakic213MinusLE a b ∧ rakic213GroupInverse (b - a) (bInv - aInv)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\quad\\Longleftrightarrow\\quad\n\\bigl(a^3=aba=ab^2=b^2a\\ \\text{and}\\ (b-a)^3=b^3-a^3\\bigr)?",
+      "id": "cubic-identities-and-equivalence",
+      "lean_fragment": "↔\n        (a ^ 3 = a * b * a ∧ a ^ 3 = a * b ^ 2 ∧ a ^ 3 = b ^ 2 * a ∧\n          (b - a) ^ 3 = b ^ 3 - a ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-615ffa185d27b64113a6930b13ed8b2c93070762",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the ring case as an equivalence between two witness conditions and four ordered cubic identities. It keeps the factors in their original order and specifies the group inverse of the difference.",
+      "credit": "Dragan S. Rakić proved the matrix theorem and raised the extension question in §4. TrureTuring provides the fixed Lean proof of the ring equivalence.",
+      "motivation": "Rakić asks which matrix results extend to rings and points to the use of Cayley–Hamilton in the proof of Theorem 2.13. The question here concerns its characterization of group-inverse additivity for differences.",
+      "statement": "For $x,y\\in R$, write $G(x,y)$ when $xyx=x$, $yxy=y$, and $xy=yx$. This says that $y$ is a group inverse of $x$. Write $a\\le^- b$ when there exists $w\\in R$ with $awa=a$, $wa=wb$, and $aw=bw$.\n\nFor every unital associative ring $R$ and every $a,b,\\alpha,\\beta\\in R$ with $G(a,\\alpha)$ and $G(b,\\beta)$, does the following equivalence hold?\n$$\n\\bigl(a\\le^- b\\ \\text{and}\\ G(b-a,\\beta-\\alpha)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(a^3=aba=ab^2=b^2a\\ \\text{and}\\ (b-a)^3=b^3-a^3\\bigr)?\n$$",
+      "title": "Rakić’s Theorem 2.13 over unital associative rings"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题把环情形表述为两项见证条件与四个三次恒等式之间的等价，保持乘法因子的次序，并明确指定差的群逆元。",
+      "credit": "Dragan S. Rakić 证明了矩阵定理，并在第 4 节提出推广问题。TrureTuring 的固定上游声明给出环版本等价式的 Lean 证明。",
+      "motivation": "Rakić 在第 4 节询问哪些矩阵结果可推广到环，并指出定理 2.13 的证明用到了 Cayley–Hamilton 定理。本题考察其中关于差的群逆可加性的刻画。",
+      "statement": "对 $x,y\\in R$，若 $xyx=x$、$yxy=y$ 且 $xy=yx$，记为 $G(x,y)$，即 $y$ 是 $x$ 的群逆元。若存在 $w\\in R$ 使得 $awa=a$、$wa=wb$ 且 $aw=bw$，记为 $a\\le^- b$。\n\n对任意含幺结合环 $R$ 及满足 $G(a,\\alpha)$ 和 $G(b,\\beta)$ 的任意 $a,b,\\alpha,\\beta\\in R$，下列等价式是否成立？\n$$\n\\bigl(a\\le^- b\\ \\land\\ G(b-a,\\beta-\\alpha)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(a^3=aba=ab^2=b^2a\\ \\land\\ (b-a)^3=b^3-a^3\\bigr)\\,?\n$$",
+      "title": "Rakić 定理 2.13 在含幺结合环上的推广"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-132151-16E4-RakicTheorem213RingExtension",
+  "review_scope": {
+    "boundary_cases": "The binder permits noncommutative rings, any characteristic, and the zero ring. The witness equations apply also when a = 0, a = b, or b − a = 0.",
+    "correspondence": {
+      "conclusion": "Both implications connect the minus order with the specified group inverse of the difference to the four ordered cubic identities.",
+      "correspondence": "The symbols A, B, A#, and B# become a, b, aInv, and bInv. The two differences, the two-sided minus witness, and each factor in the four powers and products retain their order.",
+      "definitions": "The group-inverse predicate uses equations (1), (2), and (5) of §1. The minus order uses the existential inner-inverse witness in the same section.",
+      "hypotheses": "The target chooses a unital associative ring and two group-invertible elements with their specified group inverses, preserving the two input hypotheses of the matrix theorem.",
+      "reviewer": "site-review-WmqzTTqdyIhskFnSxtoL5_jJWKPs-4HFVQaBVdslYV0",
+      "scope": "This proposition formalizes the ring case of the §4 question for Theorem 2.13. The bounded-operator question and the extensions of Theorem 3.19 have their own source coordinates.",
+      "source_statement": "Section 4, pp. 33–34, asks which results extend to operators and rings and singles out Theorem 2.13. The biconditional itself is stated on p. 11."
+    },
+    "dependencies": "The source anchors are §1 on p. 3, Theorem 2.13 on p. 11, and §4 on pp. 33–34. The target imports Mathlib.Algebra.Ring.Defs and expresses the two relations directly by ring equations.",
+    "domains": "The original theorem quantifies over group-invertible complex square matrices of the same size. The frozen extension quantifies over any unital associative ring and four elements in that one ring.",
+    "nonvacuity": "Over the integers, a = 0 and b = 1 with witnesses 0 and 1 satisfy the two input predicates and give a nonzero difference with a specified group inverse.",
+    "preparer": "site-publication-615ffa185d27b64113a6930b13ed8b2c93070762",
+    "reviewer": "site-review-WmqzTTqdyIhskFnSxtoL5_jJWKPs-4HFVQaBVdslYV0",
+    "source_sha256": "6ba2e50062a6b4b8b305aec7a7a1db8af0fec5c4f7fc3a6ac24f54616ab7a58c",
+    "target_digest": "d48f5d2df4b7202a93d162ddf2c7e3fa52f136c88bfc3871de134bedb9482688"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dragan S. Rakić"
+    ],
+    "locator": "arXiv:2611.34245v1, §4, pp. 33–34, paragraph beginning “It is natural to ask which of these results can be extended beyond matrices.” The ring setting and the Cayley–Hamilton dependence of Theorem 2.13 are named on p. 33. The equivalence is stated in Theorem 2.13, p. 11, and its inverse and order conventions are in §1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Rakić proves Theorem 2.13 for complex square matrices and asks about the ring extension in §4. The TrureTuring dossier and Blueprint at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 register a proof of the ring extension for arbitrary unital associative rings.",
+    "revision": "615ffa185d27b64113a6930b13ed8b2c93070762",
+    "sha256": "6ba2e50062a6b4b8b305aec7a7a1db8af0fec5c4f7fc3a6ac24f54616ab7a58c"
+  },
+  "source_digest": "6ba2e50062a6b4b8b305aec7a7a1db8af0fec5c4f7fc3a6ac24f54616ab7a58c",
+  "sources": {
+    "README.md": {
+      "sha256": "6ba2e50062a6b4b8b305aec7a7a1db8af0fec5c4f7fc3a6ac24f54616ab7a58c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Defs\n\nuniverse u\n\n/-- The group inverse equations in Rakić, §1, equations (1), (2), and (5). -/\ndef rakic213GroupInverse {R : Type u} [Ring R] (a x : R) : Prop :=\n  a * x * a = a ∧ x * a * x = x ∧ a * x = x * a\n\n/-- The inner-inverse witness for the minus order in Rakić, §1. -/\ndef rakic213MinusLE {R : Type u} [Ring R] (a b : R) : Prop :=\n  ∃ x : R, a * x * a = a ∧ x * a = x * b ∧ a * x = b * x\n\n/-- The ring case of the extension question in Rakić, §4, for Theorem 2.13. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [Ring R] (a b aInv bInv : R),\n    rakic213GroupInverse a aInv → rakic213GroupInverse b bInv →\n      ((rakic213MinusLE a b ∧ rakic213GroupInverse (b - a) (bInv - aInv)) ↔\n        (a ^ 3 = a * b * a ∧ a ^ 3 = a * b ^ 2 ∧ a ^ 3 = b ^ 2 * a ∧\n          (b - a) ^ 3 = b ^ 3 - a ^ 3))\n",
+    "state": "preparing",
+    "target_digest": "d48f5d2df4b7202a93d162ddf2c7e3fa52f136c88bfc3871de134bedb9482688"
+  },
+  "target_id": "proposition"
+}
